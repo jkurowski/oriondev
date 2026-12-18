@@ -15,7 +15,7 @@
         </div>
 
         <div class="row mt-0 mt-md-3 mt-xl-5 pt-4">
-            <div class="col-12 col-lg-3 me-auto">
+            <div class="col-12 col-sm-6 col-lg-3">
                 <div class="footer-company">
                     <div id="flogo" class="mb-4">
                         <img src="{{ asset('images/logo-white-png.png')}}" alt="">
@@ -23,7 +23,7 @@
                     <p>Od 1997 roku zajmujemy się kompleksową obsługą rynku nieruchomości.</p>
                 </div>
             </div>
-            <div class="col-12 col-sm-4 col-lg-3 col-xl-2 mt-4 mt-lg-0">
+            <div class="col-12 col-sm-6 col-lg-2 mt-4 mt-lg-0">
                 <h5>MENU</h5>
                 <ul class="mb-0 list-unstyled footer-menu">
                     <li><a href="/">Strona główna</a></li>
@@ -34,7 +34,7 @@
                     <li><a href="{{ route('front.menu.show', ['uri' => 'kontakt']) }}">Kontakt</a></li>
                 </ul>
             </div>
-            <div class="col-12 col-sm-4 col-lg-2 mt-4 mt-lg-0">
+            <div class="col-12 col-sm-6 col-lg-2 mt-4 mt-lg-0">
                 <h5>INFORMACJE</h5>
                 <ul class="mb-0 list-unstyled footer-menu">
                     <li><a href="{{ route('front.menu.show', ['uri' => 'o-firmie']) }}">O firmie</a></li>
@@ -44,7 +44,7 @@
                     <li><a href="{{ route('front.menu.show', ['uri' => 'blog']) }}">Blog</a></li>
                 </ul>
             </div>
-            <div class="col-12 col-sm-4 col-lg-3 mt-4 mt-lg-0">
+            <div class="col-12 col-sm-6 col-lg-2 mt-4 mt-lg-0">
                 <h5>BIURO SPRZEDAŻY</h5>
                 <div class="footer-menu">
                     <p>al. Tadeusza Kościuszki 32 lok. 2</p>
@@ -53,6 +53,14 @@
                     <p>+48 512 370 000</p>
                     <p><a href="mailto:oriondevelopment@o2.pl">oriondevelopment@o2.pl</a></p>
                 </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3 mt-4 mt-lg-0">
+                <h5>ZOBACZ WIĘCEJ</h5>
+                <ul class="mb-0 list-unstyled footer-menu">
+                    <li><a href="{{ route('front.menu.show', ['uri' => 'lodz-polesie']) }}">Łódź Polesie</a></li>
+                    <li><a href="{{ route('front.menu.show', ['uri' => 'mieszkania-2-pokojowe']) }}">Mieszkania 2-pokojowe</a></li>
+                    <li><a href="{{ route('front.menu.show', ['uri' => 'inwestycje-deweloperskie']) }}">Inwestycje deweloperskie</a></li>
+                </ul>
             </div>
         </div>
     </div>

@@ -46,7 +46,6 @@ Route::get('routes', function () {
 
 Route::group(['namespace' => 'Front', 'middleware' => 'restrictIp', 'as' => 'front.'], function () {
 
-
     Route::get('/{type}', [ArticleController::class, 'index'])
         ->where('type', 'aktualnosci|blog')
         ->name('aktualnosci.index');

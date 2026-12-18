@@ -22,7 +22,7 @@
 
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=19032026a" />
-    <link rel="stylesheet" href="{{ asset('css/customstyles.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/customstyles.css') }}?v=20261202-7" />
 
     <!-- Preloads -->
     <link rel="preload" href="{{ asset('images/logo-white-png.png') }}" as="image" />

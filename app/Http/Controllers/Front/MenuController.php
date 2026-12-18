@@ -19,8 +19,7 @@ class MenuController extends Controller
 
     public function index($uri = null)
     {
-
-        $pages = [
+        $pageIds = [
             'kontakt' => 1,
             'wykonczenie-mieszkan' => 2,
             'o-firmie' => 3,
@@ -31,9 +30,11 @@ class MenuController extends Controller
             'polityka-prywatnosci' => 11,
         ];
 
-        if (isset($pages[$uri])) {
-            $page = Page::find($pages[$uri]);
-        }
+        $page = isset($pageIds[$uri])
+            ? Page::find($pageIds[$uri])
+            : Page::where('uri', $uri)
+                ->orWhere('slug', $uri)
+                ->first();
 
         if (!view()->exists('front.menupage.'.$uri)) {
             abort(404);
