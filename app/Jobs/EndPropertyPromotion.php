@@ -19,6 +19,22 @@ class EndPropertyPromotion implements ShouldQueue
 
     protected $propertyId;
 
+    /**
+     * Konczy wszystkie promocje, ktorych data zakonczenia minela.
+     * Wywolywane codziennie z /xml/update (zadanie w Plesku o 4:30) i ze schedulera.
+     */
+    public static function endExpired(): int
+    {
+        $ids = Property::where('highlighted', 1)
+            ->whereNotNull('promotion_end_date')
+            ->whereDate('promotion_end_date', '<', today())
+            ->pluck('id');
+
+        $ids->each(fn ($id) => static::dispatchSync($id));
+
+        return $ids->count();
+    }
+
     public function __construct($propertyId)
     {
         $this->propertyId = $propertyId;

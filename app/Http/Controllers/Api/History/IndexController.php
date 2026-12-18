@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\History;
 
 use App\Helpers\PropertyAreaTypes;
+use App\Jobs\EndPropertyPromotion;
 use App\Http\Controllers\Controller;
 use App\Models\Investment;
 use App\Services\BuildingService;
@@ -85,6 +86,10 @@ class IndexController extends Controller
      */
     public function updateXml()
     {
+        // Najpierw konczymy promocje po dacie zakonczenia, zeby raport mial aktualne ceny
+        // (na serwerze nie ma schedule:run - to zadanie z Pleska jest jedynym codziennym cronem)
+        EndPropertyPromotion::endExpired();
+
         $xmlPath  = public_path('datasets/developer.xml');
 
         if (!file_exists($xmlPath)) {

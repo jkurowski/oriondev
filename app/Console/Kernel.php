@@ -4,7 +4,6 @@ namespace App\Console;
 
 use App\Jobs\EndPropertyPromotion;
 use App\Jobs\OffersSmsReminder;
-use App\Models\Property;
 use App\Jobs\ProcessLeads;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
@@ -31,13 +30,7 @@ class Kernel extends ConsoleKernel
         $schedule->job(new OffersSmsReminder)->everySixHours()->appendOutputTo(storage_path('logs/scheduler.log'));
 
         // Koniec promocji, których data zakończenia minęła
-        $schedule->call(function () {
-            Property::where('highlighted', 1)
-                ->whereNotNull('promotion_end_date')
-                ->whereDate('promotion_end_date', '<', today())
-                ->pluck('id')
-                ->each(fn ($id) => EndPropertyPromotion::dispatchSync($id));
-        })->dailyAt('00:05');
+        $schedule->call(fn () => EndPropertyPromotion::endExpired())->dailyAt('00:05');
 
     }
 
