@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 // CMS
 use App\Models\Investment;
 use App\Http\Controllers\Api\History\IndexController as DatasetController;
+use App\Http\Controllers\Api\Sync\IndexController as SyncController;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,6 +32,14 @@ Route::middleware('api')->group(function () {
             ->select('id', 'name')
             ->orderBy('name')
             ->get();
+    });
+
+    // Mini API tylko do odczytu, klucz w naglowku X-Sync-Key (.env SYNC_API_KEY) - opis w kontrolerze
+    Route::middleware('throttle:30,1')->group(function () {
+        Route::get('/api/sync', [SyncController::class, 'index']);
+        Route::get('/api/sync/schema', [SyncController::class, 'schema']);
+        Route::get('/api/sync/files', [SyncController::class, 'files']);
+        Route::get('/api/sync/{table}', [SyncController::class, 'show'])->where('table', '[a-z_]+');
     });
 });
 

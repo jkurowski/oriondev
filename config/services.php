@@ -33,4 +33,7 @@ return [
         'siteKey' => env('RECAPTCHA_V3_SITE_KEY'),
         'secretKey' => env('RECAPTCHA_V3_SECRET_KEY'),
     ],
+    'sync' => [
+        'key' => env('SYNC_API_KEY'),
+    ],
 ];
