@@ -199,17 +199,13 @@ class PropertyController extends Controller
             $this->service->uploadPdf($request->name, $request->file('file_pdf'), $property, true);
         }
 
-        // Dispatch the EndPropertyPromotion job if the promotion end date is set
+        // Zakończenie promocji po dacie końca (promocja trwa do końca tego dnia)
         if ($request->filled('promotion_end_date') && $request->highlighted == 1) {
-//            $promotionEndDate = $request->input('promotion_end_date');
-//            $delay = now()->diffInSeconds($promotionEndDate, false);
-//
-//            if ($delay > 0) {  // Only dispatch if the end date is in the future
-//                EndPropertyPromotion::dispatch($property)->delay($delay);
-//            }
+            $promotionEnd = \Illuminate\Support\Carbon::parse($request->input('promotion_end_date'))->endOfDay();
 
-            $delay = now()->addSeconds(3600);  // Delay for 1 minute for testing
-            EndPropertyPromotion::dispatch($property->id)->delay($delay);
+            if ($promotionEnd->isFuture()) {
+                EndPropertyPromotion::dispatch($property->id)->delay($promotionEnd);
+            }
         }
         return redirect(route('admin.developro.investment.properties.index', [$investment, $floor]))->with('success', 'Powierzchnia zaktualizowana');
     }
